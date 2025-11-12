@@ -45,7 +45,7 @@
   "identifier": "mdxnotes.com",
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE5MzlGMDIwQkM5N0EzQ0YKUldUUG81ZThJUEE1R2Q1dVFGVmZuNW9KTmpneWE3MHJ6S1dINXRzRFFDWmtSVnRIdStPY2FBNXkK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQzRTYzMkEwMTFFRTU3NDMKUldSRFYrNFJvRExtUTJOU1I3RFdlQ2VUaVUxVi85QnFOenZYcXBESkMxN1AvWGZRR0hCamRoRVYK",
       "active": true,
       "windows": {
         "installMode": "passive"
@@ -61,7 +61,7 @@
         "fullscreen": false,
         "height": 780,
         "resizable": true,
-        "title": "MDX Notes",
+        "title": "MDX Notes??????",
         "hiddenTitle": true,
         "width": 1200,
         "titleBarStyle": "Overlay",
@@ -71,7 +71,9 @@
     ],
     "security": {
       "assetProtocol": {
-        "scope": ["**"],
+        "scope": [
+          "**"
+        ],
         "enable": true
       },
       "csp": null

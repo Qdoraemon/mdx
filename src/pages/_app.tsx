@@ -20,6 +20,8 @@ function v(href) {
   return `${href}?v=${FAVICON_VERSION}`
 }
 
+console.log("_app.tsx")
+
 export default function App({ Component, pageProps }) {
   return (
     <Layout>
@@ -48,8 +50,8 @@ export default function App({ Component, pageProps }) {
           color="#38bdf8"
         />
         <link rel="shortcut icon" href={v('/favicons/favicon.ico')} />
-        <meta name="apple-mobile-web-app-title" content="MDX Notes" />
-        <meta name="application-name" content="MDX Notes" />
+        <meta name="apple-mobile-web-app-title" content="MDX Notes！！！！！！！！！！！！" />
+        <meta name="application-name" content="MDX Notes！！！！！！！！！！！？？？？" />
         <meta name="msapplication-TileColor" content="#38bdf8" />
         <meta
           name="msapplication-config"

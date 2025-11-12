@@ -1,13 +1,16 @@
 import { Logo } from './Logo'
 import clsx from 'clsx'
 import { toggleTheme } from '../utils/theme'
-import React from 'react'
-import { Sun, MoonStar } from 'lucide-react'
+import React, { useState } from 'react'
+import { Sun, MoonStar, LogIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import TopBar from './TopBar'
 import { isMacOS } from './utils/file-tree-util'
+import LoginDialog from './LoginDialog'
 
 export default function Header({ children, logo }) {
+  const [loginOpen, setLoginOpen] = useState(false)
+
   return (
     <div>
       <TopBar />
@@ -24,6 +27,14 @@ export default function Header({ children, logo }) {
         </div>
         <div className="flex items-center space-x-2">
           {children}
+          <Button
+            size="icon"
+            onClick={() => setLoginOpen(true)}
+            variant="outline"
+            title="用户登录"
+          >
+            <LogIn className="w-5 h-5 stroke-primary" />
+          </Button>
           <div className="block mx-2 w-px h-6 bg-gray-200 dark:bg-gray-700" />
           <Button size="icon" onClick={toggleTheme} variant="outline">
             <Sun className="w-5 h-5 stroke-primary fill-sky-100 dark:fill-sky-400/50 hidden dark:block" />
@@ -31,6 +42,8 @@ export default function Header({ children, logo }) {
           </Button>
         </div>
       </div>
+
+      <LoginDialog open={loginOpen} onOpenChange={setLoginOpen} />
     </div>
   )
 }
