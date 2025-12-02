@@ -15,7 +15,7 @@
     <img src="https://img.shields.io/github/release/maqi1520/mdx-notes.svg" alt="">
   </a>
 </div>
-<h1 align="center">MDX Notes</h1>
+<h1 align="center">CleanMark</h1>
 
 > A versatile WeChat typesetting editor, also serving as a cross-platform Markdown note-taking software.
 

@@ -33,6 +33,7 @@ import {
   isJsFile,
   isCssFile,
   findPathInTree,
+  getCurrentFolderName,
 } from './utils/file-tree-util'
 import { useRouter } from 'next/router'
 import MoreDropDown from './MoreDropdown'
@@ -162,12 +163,12 @@ export default function Pen() {
     console.log('md', md)
 
     cancelSetError()
-    setIsLoading(true)
+setIsLoading(true)
     const frontMatter = getFrontMatter(md)
     const fileThemeName = frontMatter.theme
     let codeTheme = codeThemes[theme.codeTheme].css
     let markdownTheme = themes[theme.markdownTheme].css
-    let jsx = ''
+let jsx = ''
     if (fileThemeName) {
       try {
         if (isCssFile(filePath) && filePath.includes(`${fileThemeName}.css`)) {
@@ -385,6 +386,13 @@ title: ${file}
   //   window.addEventListener('message', handleMessage, false)
   // }, [])
 
+  // 处理文件重命名
+  const handleFileRename = (newFilePath: string) => {
+    setFilePath(newFilePath)
+    // 刷新文件树
+    reloadTree()
+  }
+
   return (
     <ResizablePanelGroup autoSaveId="file-tree-size" direction="horizontal">
       {showFileTree && (
@@ -413,12 +421,17 @@ title: ${file}
         ) : (
           <div className="h-full flex flex-col">
             <Header
+              filePath={filePath}
+              onFileRename={handleFileRename}
               logo={
                 <>
-                  <LogoHome
-                    isActive={showFileTree}
-                    onClick={() => setShowFileTree(!showFileTree)}
-                  />
+                  <div className="flex items-center space-x-2">
+                    <LogoHome
+                      isActive={showFileTree}
+                      onClick={() => setShowFileTree(!showFileTree)}
+                    />
+
+                  </div>
                   <div className="hidden sm:flex space-x-2">
                     <Share
                       resultRef={resultRef}
@@ -555,4 +568,38 @@ title: ${file}
       </ResizablePanel>
     </ResizablePanelGroup>
   )
+}
+
+// 删除不再需要的getFileName函数，因为文件名显示已经移动到Header组件中
+const getFileName = (filePath: string) => {
+  if (!filePath) return 'CleanMark'
+  
+  const fileName = getCurrentFolderName(filePath)
+  
+  // 如果是空文件名，返回默认值
+  if (!fileName) return 'CleanMark'
+  
+  // 去除文件扩展名
+  let displayName = fileName
+  const lastDotIndex = fileName.lastIndexOf('.')
+  if (lastDotIndex > 0) {
+    displayName = fileName.substring(0, lastDotIndex)
+  }
+  
+  // 处理特殊文件名
+  if (displayName === 'Untitled' || displayName.startsWith('Untitled_')) {
+    return '未命名文档'
+  }
+  
+  // 如果文件名是纯数字，添加前缀
+  if (/^\d+$/.test(displayName)) {
+    return `文档-${displayName}`
+  }
+  
+  // 如果文件名过长，进行截断
+  if (displayName.length > 30) {
+    return `${displayName.substring(0, 27)}...`
+  }
+  
+  return displayName || 'CleanMark'
 }

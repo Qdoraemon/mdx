@@ -15,7 +15,7 @@
     <img src="https://img.shields.io/github/release/maqi1520/mdx-notes.svg" alt="">
   </a>
 </div>
-<h1 align="center">MDX Notes</h1>
+<h1 align="center">CleanMark</h1>
 
 > 一个好用的微信排版编辑器，更是一个跨平台 Markdown 笔记软件
 

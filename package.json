@@ -1,5 +1,5 @@
 {
-  "name": "mdxnotes.com",
+  "name": "cleanmark",
   "private": true,
   "scripts": {
     "postinstall": "patch-package",
